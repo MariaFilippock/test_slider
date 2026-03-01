@@ -1,0 +1,136 @@
+/**
+ * Действия карточки: лайк, «Рассчитать стоимость», «Заказать», курсоры.
+ */
+
+.product-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-left: 2px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+/* Блок лайка — в стиле secondary-кнопки (как «Варианты материалов») */
+.product-card__like-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--pc-color-surface);
+  border: none;
+  border-radius: var(--pc-radius-pill);
+  cursor: pointer;
+  color: var(--pc-color-text);
+  font-family: var(--pc-font-family);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 150%;
+  letter-spacing: 0;
+  transition: background var(--pc-transition-fast), color var(--pc-transition-fast);
+}
+
+.product-card__like-wrap:hover {
+  background: var(--pc-color-surface-hover);
+}
+
+.product-card__like-wrap.is-liked {
+  color: var(--pc-color-danger);
+}
+
+.product-card__like-icon {
+  display: block;
+  width: 20px;
+  height: 18px;
+  object-fit: contain;
+  transition: filter var(--pc-transition-fast);
+}
+
+.product-card__like-wrap.is-liked .product-card__like-icon {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(98%) saturate(5000%) hue-rotate(350deg);
+}
+
+.product-card__like-wrap:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.product-card__link-calc {
+  font-family: var(--pc-font-family);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 150%;
+  letter-spacing: 0;
+  color: var(--pc-color-muted-strong);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.product-card__link-calc:hover {
+  text-decoration: underline;
+}
+
+.product-card__link-calc-icon {
+  display: block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: var(--pc-color-muted-strong);
+}
+
+/* Кнопка адаптируется под доступное место: сужается, при нехватке — переносится; padding уменьшается в узком контейнере */
+.product-card__order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  flex: 1 1 120px;
+  min-width: 90px;
+  max-width: 100%;
+  height: auto;
+  min-height: 44px;
+  max-height: 56px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 14px;
+  background: var(--pc-color-accent);
+  color: var(--pc-color-white);
+  font-family: var(--pc-font-family);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 150%;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease, visibility 0.25s ease, background var(--pc-transition-fast), padding var(--pc-transition-fast);
+  align-self: flex-end;
+}
+
+/* При ширине экрана от 900px — кнопка скрыта по умолчанию, показывается по наведению на карточку (см. product-card.css). Ниже 950px кнопка всегда видна. */
+@media (min-width: 900px) {
+  .product-card__order {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.product-card__order:hover {
+  background: #e55400;
+  color: var(--pc-color-white);
+}
+
+.product-card__slider-wrap,
+.product-card__slider-desc,
+.product-card__zoom,
+.product-card__like-wrap,
+.product-card__link-calc,
+.product-card__order,
+.product-card__material {
+  cursor: pointer;
+}

@@ -1,0 +1,52 @@
+/**
+ * Карточка товара: обёртка, тело, состояния hover.
+ */
+
+.product-card {
+  --pc-font-family: "SF UI Display", -apple-system, system-ui, sans-serif;
+  --pc-color-text: #1a1a1a;
+  --pc-color-muted: #888;
+  --pc-color-muted-strong: #656565;
+  --pc-color-surface: #f6f6f6;
+  --pc-color-surface-hover: #ebebeb;
+  --pc-color-white: #fff;
+  --pc-color-white-90: rgba(255, 255, 255, 0.9);
+  --pc-color-accent: #ff5c00;
+  --pc-color-accent-soft: #ff6b35;
+  --pc-color-danger: #c00;
+  --pc-color-text-hover: #333;
+  --pc-radius-pill: 18px;
+  --pc-transition-fast: 0.2s ease;
+
+  width: 100%;
+  max-width: 508px;
+  background: var(--pc-color-surface);
+  color: var(--pc-color-text);
+  font-family: var(--pc-font-family);
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.product-card:hover {
+  background: var(--pc-color-white);
+}
+
+.product-card:hover .product-card__slider-desc,
+.product-card:hover .product-card__order {
+  opacity: 1;
+  visibility: visible;
+}
+
+.product-card__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}

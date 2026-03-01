@@ -1,0 +1,47 @@
+/**
+ * Листинг: контейнер страницы, сетка карточек.
+ * Ширина контента фиксирована (--listing-content-max), боковые отступы растут на больших экранах.
+ */
+
+.listing {
+  --listing-content-max: 1036px; /* 508px * 2 карточки + 20px gap */
+  min-height: 100vh;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+/* От 1068px: контент не шире 1036px, по бокам — не меньше 16px отступа */
+@media (min-width: 1068px) {
+  .listing {
+    padding-left: max(16px, calc(50% - var(--listing-content-max) / 2));
+    padding-right: max(16px, calc(50% - var(--listing-content-max) / 2));
+  }
+}
+
+.listing__inner {
+  width: 100%;
+  max-width: var(--listing-content-max);
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* С 768px: две карточки в ряд; карточки масштабируются, макс. 508px */
+@media (min-width: 768px) {
+  .listing__inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .product-card {
+    flex: 0 1 calc(50% - 10px);
+    max-width: 508px;
+    min-height: auto;
+  }
+}
